@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Team Dose-T Design System */
+:root {
+  /* Brand Colors */
+  --primary: #E07808;
+  --primary-rgb: 224 120 8;
+  --secondary: #12A01E;
+  --secondary-rgb: 18 160 30;
+  
+  /* Backgrounds */
+  --background: #FFFFFF;
+  --background-secondary: #F7F7F7;
+  
+  /* Text Colors */
+  --foreground: #111827;
+  --foreground-secondary: #4B5563;
+  
+  /* UI Elements */
+  --border: #E5E7EB;
+  --card: #FFFFFF;
+  --card-foreground: #111827;
+  --muted: #F3F4F6;
+  --muted-foreground: #6B7280;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --input: #F3F4F6;
+  --accent: #E07808;
+  --ring: #E07808;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0F172A;
+  --background-secondary: #1E293B;
+  --foreground: #F8FAFC;
+  --foreground-secondary: #CBD5E1;
+  --border: #334155;
+  --card: #1E293B;
+  --card-foreground: #F8FAFC;
+  --muted: #334155;
+  --muted-foreground: #94A3B8;
+}
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-background-secondary: var(--background-secondary);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: #FFFFFF;
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: #FFFFFF;
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-foreground;
+  }
+  
+  h1 {
+    @apply text-4xl tracking-tight;
+  }
+  
+  h2 {
+    @apply text-3xl tracking-tight;
+  }
+  
+  h3 {
+    @apply text-2xl tracking-tight;
+  }
+  
+  p {
+    @apply text-muted-foreground;
+  }
+}
+
+/* Smooth transitions */
+@layer utilities {
+  .card-hover {
+    @apply hover:shadow-lg hover:scale-105 transition-all duration-300 ease-in-out;
+  }
+  
+  .btn-hover {
+    @apply hover:shadow-md transition-all duration-300 ease-in-out;
+  }
+
+  /* Enhanced Shadow Utilities */
+  .shadow-primary {
+    @apply shadow-lg shadow-primary/20;
+  }
+
+  .shadow-secondary {
+    @apply shadow-lg shadow-secondary/20;
+  }
+
+  /* Card Enhancements */
+  .card-elevated {
+    @apply bg-card border border-border/50 rounded-lg shadow-md shadow-foreground/5 hover:shadow-primary transition-all duration-300 ease-in-out;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-card to-background border border-border/50 rounded-lg shadow-md shadow-foreground/5;
+  }
+
+  /* Button Enhancements */
+  .btn-primary-strong {
+    @apply bg-gradient-to-r from-primary via-primary/80 to-primary/60 text-white font-semibold py-2.5 px-4 rounded-lg hover:shadow-primary transition-all duration-300 ease-in-out hover:scale-105;
+  }
+
+  .btn-secondary-strong {
+    @apply bg-gradient-to-r from-secondary via-secondary/80 to-secondary/60 text-white font-semibold py-2.5 px-4 rounded-lg hover:shadow-secondary transition-all duration-300 ease-in-out hover:scale-105;
+  }
+
+  .btn-outline-primary {
+    @apply border-2 border-primary text-primary hover:bg-primary/5 font-semibold py-2 px-4 rounded-lg transition-all duration-300 ease-in-out;
+  }
+
+  .btn-outline-secondary {
+    @apply border-2 border-secondary text-secondary hover:bg-secondary/5 font-semibold py-2 px-4 rounded-lg transition-all duration-300 ease-in-out;
+  }
+
+  /* Section Backgrounds */
+  .section-light {
+    @apply bg-gradient-to-b from-background to-background-secondary;
+  }
+
+  .section-primary {
+    @apply bg-gradient-to-br from-primary/10 via-primary/5 to-transparent;
+  }
+
+  .section-secondary {
+    @apply bg-gradient-to-br from-secondary/10 via-secondary/5 to-transparent;
+  }
+
+  /* Text Enhancements */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent;
+  }
+
+  /* Spacing Enhancements */
+  .space-generous {
+    @apply space-y-8;
+  }
+
+  .space-comfortable {
+    @apply space-y-6;
+  }
+
+  .space-compact {
+    @apply space-y-4;
+  }
+
+  /* Border Enhancements */
+  .border-primary-top {
+    @apply border-t-4 border-primary;
+  }
+
+  .border-secondary-top {
+    @apply border-t-4 border-secondary;
+  }
+
+  .border-gradient {
+    @apply border-l-4 border-primary;
+  }
+
+  /* Glass Effect */
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20;
+  }
+
+  .glass-effect-dark {
+    @apply bg-foreground/5 backdrop-blur-sm border border-border/20;
+  }
+
+  /* Badge Styles */
+  .badge-primary {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/10 text-primary font-semibold text-sm;
+  }
+
+  .badge-secondary {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary/10 text-secondary font-semibold text-sm;
+  }
+
+  .badge-success {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full bg-green-100 text-green-700 font-semibold text-sm;
+  }
+
+  /* Animation Enhancements */
+  .animate-fade-in {
+    @apply animate-in fade-in duration-500;
+  }
+
+  .animate-slide-up {
+    @apply animate-in slide-in-from-bottom-4 duration-500;
+  }
+
+  .animate-bounce-soft {
+    @apply animate-bounce;
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    @apply hover:-translate-y-1 transition-transform duration-300;
+  }
+
+  .hover-glow {
+    @apply hover:shadow-lg hover:shadow-primary/30 transition-all duration-300;
+  }
+
+  .hover-grow {
+    @apply hover:scale-105 transition-transform duration-300;
+  }
+}

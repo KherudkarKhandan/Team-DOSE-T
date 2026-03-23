@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.median.android.kreazad",
+      "sha256_cert_fingerprints": [
+        "D4:83:D2:4F:5C:66:5F:A3:B7:E3:9C:AD:AC:2D:D4:F8:49:45:11:F4:D0:95:B1:22:88:FF:32:42:84:D1:21:B3"
+      ]
+    }
+  }
+]
